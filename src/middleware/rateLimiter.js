@@ -1,9 +1,6 @@
 const getClientIp = require('../utils/getClientIP');
 
-// Simple fixed-window per-IP rate limiter using in-memory Map
-// Ensures headers indicate remaining quota and reset time.
 function rateLimiter({ limit = 5, windowMs = 60_000 } = {}) {
-    // Map<ip, { count: number, resetAt: number }>
     const store = new Map();
 
     return (req, res, next) => {

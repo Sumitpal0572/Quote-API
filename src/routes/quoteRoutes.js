@@ -38,7 +38,5 @@ router.get(
     getRandomQuote
 );
 
-// Example of custom per-endpoint limit (Bonus):
-// router.get('/slow-endpoint', rateLimiter({ limit: 2, windowMs: 60_000 }), handler);
 
 module.exports = router;

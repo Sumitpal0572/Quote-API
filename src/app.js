@@ -10,23 +10,20 @@ const loggerMiddleware = require('./middleware/logger');
 
 const app = express();
 
-// When behind a proxy/load balancer (Heroku, Render, Nginx), trust X-Forwarded-For
 app.set('trust proxy', true);
 
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
-// Access logs (remote addr, method, url, status, response time)
 app.use(morgan(':remote-addr :method :url :status :response-time ms'));
 
-// Our custom structured logger (logs IP + final status)
 app.use(loggerMiddleware);
 
 // Routes
 app.use('/api', quoteRoutes);
 
-// Swagger/OpenAPI (Bonus)
+// Swagger/OpenAPI 
 const swaggerSpec = swaggerJSDoc({
     definition: {
         openapi: '3.0.0',
